@@ -1,0 +1,43 @@
+services:
+  kebinex-backend:
+    container_name: kebinex-backend
+    image: 74otputtry/kebinex-backend:latest
+    build:
+      context: .
+      dockerfile: Backend/Dockerfile
+    env_file:
+      - .env
+    volumes:
+      - C:/Users/KetanBindal/Kebinex/Backend/kebinex-Backend:/workspace
+    ports:
+      - "5000:5000" 
+    tty: true
+    stdin_open: true
+  kebinex-frontend:
+    container_name: kebinex-frontend
+    image: 74otputtry/kebinex-frontend:latest
+    build:
+      context: .
+      dockerfile: Frontend/Dockerfile
+    env_file:
+      - .env
+    volumes:
+      - C:/Users/KetanBindal/Desktop/kebinex/Frontend/Kebinex-Frontend:/workspace
+    ports:
+      - "3000:3000"
+    tty: true
+    stdin_open: true
+  kebinex-db:
+    container_name: kebinex-db
+    image: 74otputtry/kebinex-db:latest
+    build:
+      context: .
+      dockerfile: Database/Dockerfile
+    env_file:
+      - .env
+    volumes:
+      - C:/Users/KetanBindal/Desktop/kebinex/Database:/workspace
+    ports:
+      - "5432:5432"  
+    tty: true
+    stdin_open: true
